@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html><html lang="sq"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>PCShop | Komponente PC &amp; Kompjutera</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="css/style.css"></head><body>
+
+<div class="top-bar"><div class="container">
+<div class="top-bar-links">
+<span class="top-bar-brand"><i class="fas fa-bolt"></i> PCSHOP</span>
+<a href="#" onclick="showSection('wishlist');return false"><i class="fas fa-heart"></i> <span data-i18n="top.wishlist">Deshirat</span> <span id="wishlistCount" style="color:#ffb703;font-weight:700">0</span></a>
+<a href="#" onclick="showSection('compare');return false"><i class="fas fa-balance-scale"></i> <span data-i18n="top.compare">Krahaso</span> <span id="compareCount" style="color:#fff;font-weight:700">0</span></a>
+<a href="admin.html" target="_blank"><i class="fas fa-shield-alt"></i> Admin</a>
+</div>
+<div class="top-bar-actions">
+<button class="top-lang-btn active" id="langSQ" title="Shqip"><img src="https://flagcdn.com/24x18/al.png" alt="SQ"></button>
+<button class="top-lang-btn" id="langEN" title="English"><img src="https://flagcdn.com/24x18/gb.png" alt="EN"></button>
+<button class="top-theme-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+</div></div></div>
+
+<header><div class="container">
+<button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+<a href="#home" class="header-logo" id="headerLogo"><i class="fas fa-desktop"></i> PCShop</a>
+<div class="header-search"><div class="search-wrap">
+<input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Kerko produkte..." autocomplete="off">
+<button id="searchBtn"><i class="fas fa-search"></i></button>
+</div><div class="search-dropdown" id="searchDropdown"></div></div>
+<div class="header-actions">
+<button class="ha-btn hide-mobile" onclick="showSection('wishlist')" title="Wishlist"><i class="fas fa-heart"></i><span class="ha-count" id="wishlistBadge">0</span></button>
+<button class="ha-btn hide-mobile" onclick="showSection('compare')" title="Compare"><i class="fas fa-balance-scale"></i><span class="ha-count" id="compareBadge">0</span></button>
+<button class="header-cart-btn" id="cartToggle"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav.cart">Shporta</span><span class="ha-count" id="cartCount">0</span></button>
+</div></div></header>
+
+<div class="nav-bar" id="navBar"><div class="container" id="navLinks">
+<span class="nav-all-cats"><i class="fas fa-bars"></i> <span data-i18n="hero.all_cats">Te gjitha kategorite</span></span>
+<a href="#home" class="active" data-i18n="nav.home">Ballina</a>
+<a href="#produktet" onclick="showAllProducts()" data-i18n="nav.products">Produktet</a>
+<a href="#kompjutera" onclick="filterCat('Kompjuter')">Kompjutera</a>
+<a href="#laptop" onclick="filterCat('Laptop')">Laptope</a>
+<a href="#komponente" onclick="filterCat('Komponent')">Komponente</a>
+<a href="#aksesore" onclick="filterCat('Aksesor')">Aksesore</a>
+<a href="#checkout" data-i18n="nav.checkout">Pagesa</a>
+</div></div>
+
+<section class="hero-section" id="home"><div class="container" style="padding:0"><div class="hero-wrapper">
+<div class="hero-slider" id="heroSlider"><div class="slide-track" id="slideTrack"></div><div class="slide-dots" id="slideDots"></div><button class="slide-nav slide-nav-prev" onclick="gts((si-1+gs().length)%gs().length)">&#8249;</button><button class="slide-nav slide-nav-next" onclick="gts((si+1)%gs().length)">&#8250;</button></div>
+</div></div></section>
+
+<section class="section" id="popularCats"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-th-large"></i> <span data-i18n="section.categories">Kategori Popullore</span></h2><a href="#produktet" class="section-link" onclick="showAllProducts()">Shiko te gjitha <i class="fas fa-arrow-right"></i></a></div>
+<div class="categories-grid" id="categoriesGrid"></div></div></section>
+
+<section class="section" id="bestSellersSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-star"></i> <span data-i18n="section.bestsellers">Me te Shiturat</span></h2><a href="#produktet" class="section-link" onclick="showAllProducts()">Shiko te gjitha <i class="fas fa-arrow-right"></i></a></div>
+<div class="products-grid" id="bestsellersGrid"></div></div></section>
+
+<section class="section" id="newProductsSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-clock"></i> <span data-i18n="section.new">Produkte te Reja</span></h2><a href="#produktet" class="section-link" onclick="showAllProducts()">Shiko te gjitha <i class="fas fa-arrow-right"></i></a></div>
+<div class="products-grid" id="newProductsGrid"></div></div></section>
+
+<section class="section" id="offersSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-tags"></i> <span data-i18n="section.offers">Oferta Speciale</span></h2><a href="#produktet" class="section-link" onclick="showAllProducts()">Shiko te gjitha <i class="fas fa-arrow-right"></i></a></div>
+<div class="products-grid" id="offersGrid"></div></div></section>
+
+<section class="section" id="featuresSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-check-circle"></i><span data-i18n="section.features">Pse PCShop?</span></h2></div>
+<div class="features-grid" id="featuresGrid"></div></div></section>
+
+<section class="brands-section" id="brandsSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-certificate"></i> <span data-i18n="section.brands">Top Markat</span></h2></div>
+<div class="brands-track" id="brandsTrack"></div></div></section>
+
+<section class="section" id="reviewsSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade"><i class="fas fa-comment-dots"></i> <span data-i18n="section.reviews">Cfare Thone Klientet</span></h2></div>
+<div class="reviews-grid" id="reviewsGrid"></div></div></section>
+
+<section class="section" id="newsletterSection"><div class="container">
+<div class="newsletter-section anim-fade">
+<h3 data-i18n="newsletter.title">Abonohu ne Newsletter</h3>
+<p data-i18n="newsletter.desc">Merr oferta ekskluzive, produkte te reja dhe me shume direkt ne email-in tend.</p>
+<form class="newsletter-form" id="newsletterForm">
+<input type="email" id="newsletterEmail" data-i18n-placeholder="newsletter.placeholder" placeholder="Email-i juaj" required>
+<button type="submit" data-i18n="newsletter.btn">Abonohu</button>
+</form></div></div></section>
+
+<main class="section" id="allProductsSection"><div class="container">
+<div class="section-header"><h2 class="section-title anim-fade" id="produktet"><i class="fas fa-cube"></i> <span data-i18n="section.title">Te gjitha produktet</span></h2></div>
+<div class="products-grid" id="productsGrid"></div></div></main>
+
+<div class="page-section" id="pageWishlist"><div class="container">
+<h2 class="section-title"><i class="fas fa-heart" style="color:var(--accent)"></i> <span data-i18n="wishlist.title">Lista e Deshirave</span></h2>
+<div class="wishlist-grid" id="wishlistGrid"></div></div></div>
+
+<div class="page-section" id="pageCompare"><div class="container">
+<h2 class="section-title"><i class="fas fa-balance-scale" style="color:var(--primary)"></i> <span data-i18n="compare.title">Krahasimi i Produkteve</span></h2>
+<div id="compareContent"></div></div></div>
+
+<section id="checkout"><div class="container">
+<h2 class="section-title" data-i18n="checkout.title"><i class="fas fa-credit-card"></i> Pagesa</h2>
+<div class="checkout-layout"><form class="checkout-form" id="checkoutForm">
+<div class="form-row"><div class="form-group"><label for="co-name" data-i18n="checkout.name">Emri</label><input type="text" id="co-name" data-i18n-placeholder="checkout.name_ph" placeholder="Emri juaj" required></div>
+<div class="form-group"><label for="co-email" data-i18n="checkout.email">Email</label><input type="email" id="co-email" placeholder="email@example.com" required></div></div>
+<div class="form-group"><label for="co-phone" data-i18n="checkout.phone">Telefoni</label><input type="tel" id="co-phone" placeholder="+383 4X XXX XXX" required></div>
+<div class="form-group"><label for="co-address" data-i18n="checkout.address">Adresa</label><input type="text" id="co-address" data-i18n-placeholder="checkout.address_ph" placeholder="Rruga, numri, qyteti" required></div>
+<div class="form-row"><div class="form-group"><label for="co-city" data-i18n="checkout.city">Qyteti</label><input type="text" id="co-city" data-i18n-placeholder="checkout.city_ph" placeholder="Durres" required></div>
+<div class="form-group"><label for="co-payment" data-i18n="checkout.payment">Pagesa</label><select id="co-payment" required><option value="" data-i18n="checkout.select">Zgjidhni</option><option value="credit" data-i18n="checkout.credit">Karte Krediti</option><option value="cash" data-i18n="checkout.cash">Para ne dorezim</option><option value="bank" data-i18n="checkout.bank">Transfere</option></select></div></div>
+<button type="submit" class="pay-btn" data-i18n="checkout.submit"><i class="fas fa-lock"></i> Kryej Pagesen</button>
+</form><div class="checkout-summary">
+<h4 data-i18n="checkout.order_title"><i class="fas fa-receipt"></i> Porosia juaj</h4>
+<div id="checkoutItems"></div><div class="co-total" id="checkoutTotal"><span>Gjithsej</span><span>0 EUR</span></div>
+</div></div></div></section>
+
+<footer><div class="container"><div class="footer-grid">
+<div class="footer-col"><div class="fc-title"><i class="fas fa-desktop"></i> PCShop</div>
+<p data-i18n="footer.about">PCShop eshte dyqani juaj i besuar per komponente PC, laptope, dhe aksesore. Cilesi te latte, cmime konkurruese, dhe dergese ne mbare Kosoven.</p>
+<div class="footer-social"><a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" title="Instagram"><i class="fab fa-instagram"></i></a><a href="#" title="Twitter"><i class="fab fa-twitter"></i></a><a href="#" title="YouTube"><i class="fab fa-youtube"></i></a><a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+<div class="footer-col"><div class="fc-title"><i class="fas fa-link"></i> <span data-i18n="footer.links">Linke te Shpejta</span></div>
+<a href="#produktet" onclick="showAllProducts()"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="nav.products">Produktet</span></a>
+<a href="#" onclick="showSection('wishlist')"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="top.wishlist">Deshirat</span></a>
+<a href="#" onclick="showSection('compare')"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="top.compare">Krahaso</span></a>
+<a href="#checkout"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="nav.checkout">Pagesa</span></a></div>
+<div class="footer-col"><div class="fc-title"><i class="fas fa-headset"></i> <span data-i18n="footer.service">Sherbimi i Klientit</span></div>
+<a href="#"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="footer.faq">Pyetje te shpeshta</span></a>
+<a href="#"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="footer.shipping">Transporti dhe dergesa</span></a>
+<a href="#"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="footer.returns">Kthimet dhe rimbursimet</span></a>
+<a href="#"><i class="fas fa-chevron-right" style="font-size:0.5rem"></i> <span data-i18n="footer.support">Kontakto supportin</span></a></div>
+<div class="footer-col"><div class="fc-title"><i class="fas fa-phone"></i> <span data-i18n="footer.contact">Na Kontakto</span></div>
+<p><i class="fas fa-envelope" style="width:16px;color:var(--primary)"></i> info@pcshop.com</p>
+<p><i class="fas fa-phone" style="width:16px;color:var(--primary)"></i> +383 4X XXX XXX</p>
+<p><i class="fas fa-map-marker-alt" style="width:16px;color:var(--primary)"></i> Prishtine, Kosove</p></div>
+</div><div class="footer-bottom"><p data-i18n="footer.copyright">(c) 2026 PCShop. Te gjitha te drejtat e rezervuara.</p></div></div></footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+<div class="drawer-header"><h3><i class="fas fa-shopping-cart"></i> <span data-i18n="cart.title">Shporta</span></h3><button class="drawer-close" id="cartClose"><i class="fas fa-times"></i></button></div>
+<div class="drawer-body" id="drawerBody"></div>
+<div class="drawer-footer" id="drawerFooter">
+<div class="drawer-fields"><input type="text" id="drawerName" data-i18n-placeholder="checkout.name_ph" placeholder="Emri juaj"><input type="tel" id="drawerPhone" placeholder="+383 4X XXX XXX"><input type="email" id="drawerEmail" placeholder="email@example.com"></div>
+<div class="drawer-total"><span data-i18n="cart.total">Gjithsej</span><span id="drawerTotal">0 EUR</span></div>
+<a href="#checkout" class="checkout-btn" id="checkoutLink" data-i18n="cart.checkout"><i class="fas fa-lock"></i> Vazhdo te pagesa</a></div></div>
+
+<div class="modal-overlay" id="quickViewOverlay"><div class="modal-content" id="quickViewContent">
+<div class="modal-header"><h3><i class="fas fa-eye"></i> <span data-i18n="quickview.title">Shiko produktin</span></h3><button class="modal-close" id="quickViewClose"><i class="fas fa-times"></i></button></div>
+<div class="modal-body" id="qvBody"></div></div></div>
+
+<button class="chat-toggle" id="chatToggle"><i class="fas fa-robot"></i><span class="notif-dot"></span></button>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-header"><div class="ch-left"><i class="fas fa-robot"></i><span data-i18n="chat.title">Asistenti AI</span></div><button class="ch-close" id="chatClose"><i class="fas fa-times"></i></button></div>
+<div class="chat-messages" id="chatMessages"></div>
+<div class="chat-suggestions" id="chatSuggestions"></div>
+<div class="chat-input-wrap"><input type="text" id="chatInput" data-i18n-placeholder="chat.placeholder" placeholder="Shkruaj nje pyetje..." autocomplete="off"><button id="chatSend"><i class="fas fa-paper-plane"></i></button></div></div>
+
+<div class="notification" id="notification"></div>
+
+<script src="js/data.js"></script><script src="js/i18n.js"></script><script src="js/frontend.js"></script></body></html>
+
